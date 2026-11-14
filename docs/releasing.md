@@ -24,8 +24,13 @@ session ids in the repository or its history.
 
 ## Marketplace (optional)
 
-The Logitech Marketplace accepts the `.lplug4` through its submission form. It
-additionally requires an end-user license agreement of the developer and, if
-personal data is collected, a privacy policy (Logi Actions SDK,
-`marketplace-approval-guidelines.md`). SessionPulse collects none, see
-[privacy.md](privacy.md).
+Requirements: [Marketplace Approval Guidelines](https://logitech.github.io/actions-sdk-docs/marketplace-approval-guidelines/)
+and [Distributing the plugin](https://logitech.github.io/actions-sdk-docs/csharp/plugin-development/distributing-the-plugin/).
+
+1. Test the release `.lplug4` on a device (Windows and macOS).
+2. Accept the Marketplace Developer Agreement and submit the `.lplug4` from
+   the GitHub release at https://marketplace.logitech.com/contribute.
+3. Documents: the developer EULA is [EULA.md](../EULA.md); SessionPulse
+   collects no personal data ([privacy.md](privacy.md)), so no privacy policy
+   is required. All links on the product page must be reachable.
+4. No answer within 10 working days: write to marketplace@logitech.com.
