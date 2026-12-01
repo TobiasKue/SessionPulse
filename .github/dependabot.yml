@@ -9,3 +9,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Must match the SkiaSharp version that LogiPluginApi ships (2.88.8);
+      # bump it together with LogiPluginApi, not on its own.
+      - dependency-name: SkiaSharp.NativeAssets.Linux.NoDependencies
