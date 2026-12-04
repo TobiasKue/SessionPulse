@@ -5,7 +5,11 @@ using SessionPulse.Core.Approvals;
 using SessionPulse.Core.Presentation;
 
 /// <summary>One key inside a folder: a session (key model), a permission request, or an action such as "clear all".</summary>
-internal sealed record FolderItem(string Parameter, KeyModel? Model, string? ActionLabel = null, TileIcon ActionIcon = TileIcon.Done, PendingApproval? Approval = null);
+internal sealed record FolderItem(string Parameter, KeyModel? Model, string? ActionLabel = null, TileIcon ActionIcon = TileIcon.Done, PendingApproval? Approval = null)
+{
+    /// <summary>An empty key that only keeps the following keys in place; pressing it does nothing.</summary>
+    public bool IsPlaceholder => this.Model is null && this.ActionLabel is null && this.Approval is null;
+}
 
 /// <summary>What the folder's own tile (the key that opens it) shows.</summary>
 internal sealed record TileState(TileIcon Icon, int? Count, string Label, bool Active)
@@ -98,7 +102,7 @@ public abstract class SessionPulseFolder : PluginDynamicFolder
         }
 
         var item = this.Find(actionParameter);
-        if (item is null)
+        if (item is null || item.IsPlaceholder)
         {
             return;
         }

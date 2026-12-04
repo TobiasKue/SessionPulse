@@ -5,11 +5,14 @@ using SessionPulse.Core.Presentation;
 
 /// <summary>
 /// Counter folder for one session group: the tile shows symbol and count (gray at 0), the page lists the
-/// matching sessions. The "done" page ends with a key that acknowledges all finished sessions.
+/// matching sessions. The "done" page ends with a key that acknowledges all finished sessions; empty keys
+/// pad the page so that key always sits on the last position (bottom right).
 /// </summary>
 public abstract class SessionGroupFolder : SessionPulseFolder
 {
     internal const string AcknowledgeAllParameter = "clear-all";
+
+    private const string PlaceholderPrefix = "empty-";
 
     private const int MaxKeys = 8;
 
@@ -28,6 +31,11 @@ public abstract class SessionGroupFolder : SessionPulseFolder
         var items = keys.Select(k => new FolderItem(k.SessionId!, k)).ToList();
         if (withClearAll && items.Count > 0)
         {
+            for (var i = items.Count; i < MaxKeys - 1; i++)
+            {
+                items.Add(new FolderItem(PlaceholderPrefix + i, null));
+            }
+
             items.Add(new FolderItem(AcknowledgeAllParameter, null, texts.AcknowledgeAll, TileIcon.Done));
         }
 
