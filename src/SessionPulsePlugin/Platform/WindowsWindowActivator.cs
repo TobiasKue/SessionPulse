@@ -65,6 +65,8 @@ internal sealed partial class WindowsWindowActivator : IWindowActivator
         return true;
     }
 
+    public bool RunsInShellHarbor(int processId) => ShellHarbor.Hosts(processId, this.processes);
+
     /// <summary>
     /// Windows Terminal runs all its windows in one process, so its main window is a guess when there are
     /// several; then only the script's answer counts. Other owners (a console window, VS Code) are exact.

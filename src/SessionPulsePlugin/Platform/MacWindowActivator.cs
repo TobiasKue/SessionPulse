@@ -74,6 +74,8 @@ internal sealed class MacWindowActivator : IWindowActivator
             : this.Start("open", "-a", bundle);
     }
 
+    public bool RunsInShellHarbor(int processId) => ShellHarbor.Hosts(processId, ProcessInfo);
+
     /// <summary>Parent id and executable path of a process (ps -o ppid=,comm=), or null if it is gone.</summary>
     private static (int Parent, string Command)? ProcessInfo(int processId)
     {

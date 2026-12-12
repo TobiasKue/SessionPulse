@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Pressing the key of a Claude Code session that runs in a ShellHarbor
+  terminal opens it in ShellHarbor (`shellharbor://open?claudeSession=…&pid=…`)
+  instead of only activating the app. Detected by the `harbor-daemon` process
+  above the session's Claude Code (macOS and Windows).
+
 ### Changed
 
 - The "acknowledge all" key on the Done page always sits on the last key

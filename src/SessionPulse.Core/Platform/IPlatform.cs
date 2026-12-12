@@ -20,6 +20,12 @@ public interface IWindowActivator
     /// Returns false if there is nothing to look for.
     /// </summary>
     bool BringTerminalToFront(int processId, string? title, bool wsl);
+
+    /// <summary>
+    /// True if the Claude Code process <paramref name="processId"/> runs in a ShellHarbor terminal, which
+    /// opens the session itself (<see cref="ShellHarbor"/>).
+    /// </summary>
+    bool RunsInShellHarbor(int processId);
 }
 
 /// <summary>Read-only view of the running processes, for <see cref="TerminalWindowFinder"/>.</summary>
