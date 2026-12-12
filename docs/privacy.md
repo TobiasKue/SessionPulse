@@ -59,7 +59,9 @@ reset times of your subscription windows, nothing else.
   `cliSessionId`, `title`, `isArchived`, `createdAt` and `scheduledTaskId`.
 * When you press the key of a terminal session: process names, parent
   processes and console hosts, to find the terminal window that shows it. It
-  reads nothing from the terminal.
+  reads nothing from the terminal. If it runs in ShellHarbor, the plugin hands
+  the session id and process id to ShellHarbor through a local
+  `shellharbor://` link.
 
 ## What the keypad plugin writes
 

@@ -93,7 +93,8 @@ so each can be developed, tested and released on its own.
   ancestor of the session's process (`ShellHarbor`, Core; by name, since the
   daemon may run from a copy outside the app bundle), the key opens
   `shellharbor://open?claudeSession=<id>&pid=<pid>` through the URI launcher
-  and ShellHarbor shows the session itself.
+  and ShellHarbor shows the session itself. With `SHELLHARBOR=0`, or if the
+  link cannot be opened, the session is treated like any terminal session.
 * **Titles**: Claude Desktop's title, else the `title` the hook read from the
   transcript (CLI sessions), else the hook's label.
 * **WSL**: the hook detects `WSL_DISTRO_NAME` and writes to the Windows status

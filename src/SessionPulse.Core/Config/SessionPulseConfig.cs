@@ -35,6 +35,9 @@ public sealed record SessionPulseConfig
     /// <summary>Plugin: raise haptic events (MX Master 4).</summary>
     public bool Haptics { get; init; } = true;
 
+    /// <summary>Plugin: open sessions running in ShellHarbor through its link; off, they are treated like any terminal.</summary>
+    public bool ShellHarbor { get; init; } = true;
+
     /// <summary>Plugin: Claude Desktop data directory, if not the default %LOCALAPPDATA%\Claude-Data.</summary>
     public string? DesktopDataDirectory { get; init; }
 
@@ -74,6 +77,7 @@ public sealed record SessionPulseConfig
                 "APPROVALS" when TryFlag(value, out var b) => config with { Approvals = b },
                 "APPROVAL_TIMEOUT" when TryInt(value, 5, 280, out var n) => config with { ApprovalTimeout = n },
                 "HAPTICS" when TryFlag(value, out var b) => config with { Haptics = b },
+                "SHELLHARBOR" when TryFlag(value, out var b) => config with { ShellHarbor = b },
                 "DESKTOP_DATA_DIR" when value.Trim().Length > 0 => config with { DesktopDataDirectory = value.Trim() },
                 _ => config,
             };

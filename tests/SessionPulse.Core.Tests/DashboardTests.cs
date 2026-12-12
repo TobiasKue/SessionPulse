@@ -153,6 +153,23 @@ public sealed class DashboardTests : IDisposable
         Assert.Equal(0, this.platform.Activations);
     }
 
+    [Theory]
+    [InlineData(false, true, 0)]   // switched off: the link is not tried
+    [InlineData(true, false, 1)]   // the link can't be opened
+    public void PressOnShellHarborSessionFallsBackToItsTerminal(bool enabled, bool linkOpens, int linksTried)
+    {
+        this.config = this.config with { ShellHarbor = enabled };
+        this.platform.LinkOpens = linkOpens;
+        this.Write(Make("cli-1", SessionState.Waiting, host: "cli", pid: 4242, title: "Fix the login"));
+        this.platform.ShellHarborProcesses.Add(4242);
+        this.dashboard.Tick();
+
+        Assert.True(this.dashboard.PressKey(1, this.platform, this.platform));
+
+        Assert.Equal(linksTried, this.platform.Opened.Count);
+        Assert.Equal([(4242, "Fix the login", false)], this.platform.Terminals);
+    }
+
     [Fact]
     public void PressOnWslSessionLooksForItsTabByTitleOnly()
     {
@@ -433,10 +450,12 @@ public sealed class DashboardTests : IDisposable
 
         public int Activations { get; private set; }
 
+        public bool LinkOpens { get; set; } = true;
+
         public bool Open(string uri)
         {
             this.Opened.Add(uri);
-            return true;
+            return this.LinkOpens;
         }
 
         public List<(int ProcessId, string? Title, bool Wsl)> Terminals { get; } = [];

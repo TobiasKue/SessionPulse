@@ -205,6 +205,11 @@ same time and frees its key. Where it opens:
 | Claude Desktop | opens it in Claude Desktop |
 | `claude` in a terminal on Windows | brings that terminal window to the front and, in Windows Terminal, selects the session's tab |
 | `claude` in WSL | selects the session's tab in Windows Terminal and brings that window to the front |
+| `claude` in [ShellHarbor](https://github.com/TobiasKue/ShellHarbor) | opens the session in ShellHarbor |
+
+ShellHarbor is an addition: each session is opened where it runs, so sessions in
+ShellHarbor and in other terminals work side by side. `SHELLHARBOR=0` in
+[sessionpulse.conf](docs/configuration.md#sessionpulseconf) switches the link off.
 
 The window is found exactly, also with several Windows Terminal windows. The
 tab is found by its title: Claude Code shows the session title there (with a

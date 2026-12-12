@@ -10,7 +10,7 @@ public class ConfigTests
     [Fact]
     public void ParsesAllKeys()
     {
-        var config = SessionPulseConfig.Parse("# comment\r\nLABELS=0\r\nLABEL_LEN=40\nSTALE_MINUTES=5\nCLEANUP_HOURS=48\nVERBOSE=1\nAPPROVALS=1\nAPPROVAL_TIMEOUT=60\nHAPTICS=0\nSTATUSLINE_CHAIN=npx x\n");
+        var config = SessionPulseConfig.Parse("# comment\r\nLABELS=0\r\nLABEL_LEN=40\nSTALE_MINUTES=5\nCLEANUP_HOURS=48\nVERBOSE=1\nAPPROVALS=1\nAPPROVAL_TIMEOUT=60\nHAPTICS=0\nSHELLHARBOR=0\nSTATUSLINE_CHAIN=npx x\n");
 
         Assert.False(config.Labels);
         Assert.Equal(40, config.LabelLength);
@@ -20,6 +20,7 @@ public class ConfigTests
         Assert.True(config.Approvals);
         Assert.Equal(60, config.ApprovalTimeout);
         Assert.False(config.Haptics);
+        Assert.False(config.ShellHarbor);
     }
 
     [Theory]

@@ -32,6 +32,7 @@ default instead of breaking anything.
 | `APPROVALS` | `0` | hook | `1`: answer permission requests on the keypad ([below](#approvals-on-the-keypad-optional)). |
 | `APPROVAL_TIMEOUT` | `30` | hook | Seconds (5–280) to wait for the keypad before Claude asks as usual. |
 | `HAPTICS` | `1` | plugin | `0`: no haptic events for the MX Master 4. |
+| `SHELLHARBOR` | `1` | plugin | `0`: don't use ShellHarbor's link; a session running there is treated like one in any other terminal (on macOS the app only comes to the front). |
 | `STATUSLINE_CHAIN` | | status line helper | Your previous status line command; it gets the same input ([below](#usage-limits-hidden-for-now)). |
 
 Example:
