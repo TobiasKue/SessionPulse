@@ -9,7 +9,7 @@
     <Deterministic>true</Deterministic>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
 
-    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionPrefix>0.2.0</VersionPrefix>
     <Authors>Tobias Küpers</Authors>
     <Copyright>Copyright (c) 2026 Tobias Küpers</Copyright>
   </PropertyGroup>
