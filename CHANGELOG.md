@@ -11,7 +11,9 @@ All notable changes to this project are documented here. The format follows
 - Pressing the key of a Claude Code session that runs in a ShellHarbor
   terminal opens it in ShellHarbor (`shellharbor://open?claudeSession=…&pid=…`)
   instead of only activating the app. Detected by the `harbor-daemon` process
-  above the session's Claude Code (macOS and Windows).
+  above the session's Claude Code (macOS and Windows). Sessions in other
+  terminals open as before; `SHELLHARBOR=0` in `sessionpulse.conf` switches
+  the link off.
 
 ### Changed
 

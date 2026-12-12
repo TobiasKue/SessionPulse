@@ -238,9 +238,11 @@ public sealed class Dashboard
             // A WSL session's process id would be a Linux one; its tab is found by the title, if it shows it.
             var wsl = status.Wsl is not null;
             var processId = wsl ? 0 : status.ProcessId;
-            if (processId > 0 && activator.RunsInShellHarbor(processId))
+            // In addition to the other terminals: only a session found in ShellHarbor takes the link, and if
+            // that can't be opened, its window is looked for like any other.
+            if (processId > 0 && this.config().ShellHarbor && activator.RunsInShellHarbor(processId)
+                && launcher.Open(ShellHarbor.OpenUri(status.Id, processId)))
             {
-                launcher.Open(ShellHarbor.OpenUri(status.Id, processId));
                 return;
             }
 
