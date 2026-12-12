@@ -89,6 +89,11 @@ so each can be developed, tested and released on its own.
   to the front. WSL sessions report no usable process id, so for them the tab
   search runs, and if it finds nothing (no title yet, or the session is in a
   pane without focus) the first visible window with a WSL console comes up.
+  **ShellHarbor** comes first: if a process named `harbor-daemon` is an
+  ancestor of the session's process (`ShellHarbor`, Core; by name, since the
+  daemon may run from a copy outside the app bundle), the key opens
+  `shellharbor://open?claudeSession=<id>&pid=<pid>` through the URI launcher
+  and ShellHarbor shows the session itself.
 * **Titles**: Claude Desktop's title, else the `title` the hook read from the
   transcript (CLI sessions), else the hook's label.
 * **WSL**: the hook detects `WSL_DISTRO_NAME` and writes to the Windows status
