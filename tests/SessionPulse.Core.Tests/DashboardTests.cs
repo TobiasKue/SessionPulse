@@ -140,6 +140,20 @@ public sealed class DashboardTests : IDisposable
     }
 
     [Fact]
+    public void PressOnCliSessionInShellHarborOpensItThereByLink()
+    {
+        this.Write(Make("cli-1", SessionState.Waiting, host: "cli", pid: 4242, title: "Fix the login"));
+        this.platform.ShellHarborProcesses.Add(4242);
+        this.dashboard.Tick();
+
+        Assert.True(this.dashboard.PressKey(1, this.platform, this.platform));
+
+        Assert.Equal(["shellharbor://open?claudeSession=cli-1&pid=4242"], this.platform.Opened);
+        Assert.Empty(this.platform.Terminals);
+        Assert.Equal(0, this.platform.Activations);
+    }
+
+    [Fact]
     public void PressOnWslSessionLooksForItsTabByTitleOnly()
     {
         // The pid would be a Linux one; the hook doesn't write it for WSL, but be safe with old files.
@@ -438,5 +452,9 @@ public sealed class DashboardTests : IDisposable
             this.Terminals.Add((processId, title, wsl));
             return true;
         }
+
+        public HashSet<int> ShellHarborProcesses { get; } = [];
+
+        public bool RunsInShellHarbor(int processId) => this.ShellHarborProcesses.Contains(processId);
     }
 }

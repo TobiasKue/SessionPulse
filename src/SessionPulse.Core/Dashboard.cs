@@ -228,7 +228,7 @@ public sealed class Dashboard
 
     /// <summary>
     /// Opens a session: in Claude Desktop by deep link if Claude Desktop knows it, the terminal of a CLI
-    /// session, otherwise just the app. A CLI session never opens Claude Desktop, which can't show it.
+    /// session (ShellHarbor by its own link), otherwise just the app. A CLI session never opens Claude Desktop, which can't show it.
     /// </summary>
     public void Open(SessionStatus status, IUriLauncher launcher, IWindowActivator activator)
     {
@@ -238,6 +238,12 @@ public sealed class Dashboard
             // A WSL session's process id would be a Linux one; its tab is found by the title, if it shows it.
             var wsl = status.Wsl is not null;
             var processId = wsl ? 0 : status.ProcessId;
+            if (processId > 0 && activator.RunsInShellHarbor(processId))
+            {
+                launcher.Open(ShellHarbor.OpenUri(status.Id, processId));
+                return;
+            }
+
             if (processId > 0 || status.Title is not null || wsl)
             {
                 activator.BringTerminalToFront(processId, status.Title, wsl);

@@ -27,4 +27,6 @@ internal sealed class NoWindowActivator : IWindowActivator
     public bool BringClaudeToFront() => false;
 
     public bool BringTerminalToFront(int processId, string? title, bool wsl) => false;
+
+    public bool RunsInShellHarbor(int processId) => false;
 }
